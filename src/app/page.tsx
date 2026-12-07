@@ -5,10 +5,9 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import SiteHeader from "@/components/SiteHeader";
 import PageTransition from "@/components/PageTransition";
-import NetworkConsole from "@/components/NetworkConsole";
+import TechStackMatrix from "@/components/TechStackMatrix";
 import FloatingProjectList from "@/components/FloatingProjectList";
 import SpotlightCard from "@/components/reactbits/SpotlightCard";
-import ShinyText from "@/components/reactbits/ShinyText";
 import TiltedCard from "@/components/reactbits/TiltedCard";
 import { ArrowUpRight, FolderGit2, Award, Mail, GraduationCap, Network, Code2, Server } from "lucide-react";
 
@@ -43,53 +42,89 @@ export default function Home() {
 
               <h1 className="text-5xl sm:text-7xl lg:text-8xl font-outfit font-black tracking-tighter text-[#FDF8F0] leading-[0.98]">
                 Bryan Yogie <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF6B00] via-[#FF8533] to-[#FFB366]">
+                <span className="text-[#FF6B00]">
                   Saputra.
                 </span>
               </h1>
 
-              <p className="text-lg sm:text-2xl font-outfit font-bold text-[#FDF8F0]/90">
-                <ShinyText text="Fullstack developer with grounded network engineering roots." speed={4} />
+              <p className="text-lg sm:text-2xl font-outfit font-bold text-[#FDF8F0]">
+                Fullstack developer with grounded{" "}
+                <span className="text-[#FF6B00]">network engineering roots.</span>
               </p>
 
               <p className="text-sm sm:text-base text-[#FDF8F0]/75 font-sans leading-relaxed max-w-2xl">
                 Informatics Engineering student at Universitas Sebelas Maret (UNS). Three years in vocational network engineering (SMK TKJ) gave me a hands-on intuition for packet flows, VLANs, and server hardware before touching high-level code. Now I engineer scalable web monorepos with Next.js &amp; NestJS, alongside quantitative Python automation.
               </p>
 
-              <div className="flex flex-wrap items-center gap-3 pt-2">
+              <div className="flex flex-wrap items-center gap-2.5 pt-2">
                 <a
                   href="mailto:bryanyogie@student.uns.ac.id"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#FF6B00] text-white font-mono text-xs font-bold hover:bg-[#FF8533] transition-all shadow-lg shadow-[#FF6B00]/25 hover:-translate-y-0.5"
+                  title="Email"
+                  aria-label="Email"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#FF6B00] text-white font-mono text-xs font-bold hover:bg-[#FF8533] transition-all shadow-lg shadow-[#FF6B00]/25 hover:-translate-y-0.5"
                 >
-                  <Mail size={14} />
+                  <Mail size={15} />
                   <span>Get in Touch</span>
                 </a>
                 <a
                   href="https://wa.me/6285876941979"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-5 py-3 rounded-full bg-[#2D1D31]/80 backdrop-blur-md text-[#FDF8F0] hover:text-[#FF6B00] border border-[#FDF8F0]/15 hover:border-[#FF6B00]/50 transition-all font-mono text-xs font-semibold"
+                  title="WhatsApp"
+                  aria-label="WhatsApp"
+                  className="p-2.5 rounded-full bg-[#2D1D31]/80 text-[#FDF8F0] hover:text-[#FF6B00] border border-[#FDF8F0]/15 hover:border-[#FF6B00]/50 transition-all"
                 >
-                  <span>WhatsApp</span>
-                  <ArrowUpRight size={13} />
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
                 </a>
                 <a
                   href="https://www.linkedin.com/in/bryanyogiesaputra/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-5 py-3 rounded-full bg-[#2D1D31]/80 backdrop-blur-md text-[#FDF8F0] hover:text-[#FF6B00] border border-[#FDF8F0]/15 hover:border-[#FF6B00]/50 transition-all font-mono text-xs font-semibold"
+                  title="LinkedIn"
+                  aria-label="LinkedIn"
+                  className="p-2.5 rounded-full bg-[#2D1D31]/80 text-[#FDF8F0] hover:text-[#FF6B00] border border-[#FDF8F0]/15 hover:border-[#FF6B00]/50 transition-all"
                 >
-                  <span>LinkedIn</span>
-                  <ArrowUpRight size={13} />
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
                 </a>
                 <a
                   href="https://github.com/Yogiexc"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-5 py-3 rounded-full bg-[#2D1D31]/80 backdrop-blur-md text-[#FDF8F0] hover:text-[#FF6B00] border border-[#FDF8F0]/15 hover:border-[#FF6B00]/50 transition-all font-mono text-xs font-semibold"
+                  title="GitHub"
+                  aria-label="GitHub"
+                  className="p-2.5 rounded-full bg-[#2D1D31]/80 text-[#FDF8F0] hover:text-[#FF6B00] border border-[#FDF8F0]/15 hover:border-[#FF6B00]/50 transition-all"
                 >
-                  <span>GitHub</span>
-                  <ArrowUpRight size={13} />
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+                </a>
+                <a
+                  href="https://www.instagram.com/yogiexct"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="Instagram"
+                  aria-label="Instagram"
+                  className="p-2.5 rounded-full bg-[#2D1D31]/80 text-[#FDF8F0] hover:text-[#FF6B00] border border-[#FDF8F0]/15 hover:border-[#FF6B00]/50 transition-all"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                </a>
+                <a
+                  href="https://www.youtube.com/@bryanyogiexc"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="YouTube"
+                  aria-label="YouTube"
+                  className="p-2.5 rounded-full bg-[#2D1D31]/80 text-[#FDF8F0] hover:text-[#FF6B00] border border-[#FDF8F0]/15 hover:border-[#FF6B00]/50 transition-all"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3v6Z"/></svg>
+                </a>
+                <a
+                  href="https://lynk.id/yogiexc"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="Lynk.id"
+                  aria-label="Lynk.id"
+                  className="p-2.5 rounded-full bg-[#2D1D31]/80 text-[#FDF8F0] hover:text-[#FF6B00] border border-[#FDF8F0]/15 hover:border-[#FF6B00]/50 transition-all"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
                 </a>
               </div>
             </motion.div>
@@ -151,7 +186,7 @@ export default function Home() {
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
               <div className="lg:col-span-7">
-                <NetworkConsole />
+                <TechStackMatrix />
               </div>
 
               <div className="lg:col-span-5 grid grid-cols-1 gap-4">
