@@ -13,7 +13,6 @@ const outfit = Outfit({
 });
 
 import LenisProvider from "@/components/LenisProvider";
-import CustomCursor from "@/components/CustomCursor";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://bryanyogie.is-a.dev"),
@@ -57,8 +56,6 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen bg-background text-foreground font-sans selection:bg-primary selection:text-white flex flex-col overflow-x-hidden">
-        <div className="noise-bg"></div>
-        <CustomCursor />
         <LenisProvider>
           {children}
         </LenisProvider>
