@@ -3,9 +3,12 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { motion } from "framer-motion";
 import SiteHeader from "@/components/SiteHeader";
 import PageTransition from "@/components/PageTransition";
-import { Search, ExternalLink, ArrowLeft, ArrowUpRight, Terminal, Cpu, Layers } from "lucide-react";
+import SpotlightCard from "@/components/reactbits/SpotlightCard";
+import TiltedCard from "@/components/reactbits/TiltedCard";
+import { Search, ArrowLeft, ArrowUpRight, Sparkles } from "lucide-react";
 
 interface ProjectItem {
   id: string;
@@ -15,6 +18,7 @@ interface ProjectItem {
   lang: string;
   desc: string;
   url: string;
+  liveUrl?: string;
   image?: string;
   featured?: boolean;
   metrics?: string;
@@ -29,6 +33,7 @@ const allProjects: ProjectItem[] = [
     lang: "TypeScript / NestJS",
     desc: "Open-access academic journal publishing monorepo connecting Next.js App Router with NestJS REST API and Prisma ORM.",
     url: "https://github.com/Yogiexc/Journova",
+    liveUrl: "https://journova-web.vercel.app",
     image: "/image/projek/Journova.webp",
     featured: true,
     metrics: "Monorepo • PostgreSQL • REST",
@@ -41,6 +46,7 @@ const allProjects: ProjectItem[] = [
     lang: "TypeScript / Next.js",
     desc: "Smart village public administration ecosystem for citizen demographic registries and municipal service requests.",
     url: "https://github.com/Yogiexc/SIPANDAI---Sistem-Pintar-Ekosistem-Desa",
+    liveUrl: "https://sipandai-desa-twin.vercel.app",
     image: "/image/projek/SiPandai.webp",
     featured: true,
     metrics: "Production • Central Java • PostgreSQL",
@@ -65,6 +71,7 @@ const allProjects: ProjectItem[] = [
     lang: "React / TypeScript",
     desc: "Digital reservation and live waiting queue booking interface with an adaptive mobile-first architecture.",
     url: "https://github.com/Yogiexc/iky_barbershop",
+    liveUrl: "https://iky-barbershop.vercel.app",
     image: "/image/projek/Iky-Barber.webp",
     featured: true,
     metrics: "Client Production • Mobile First",
@@ -121,6 +128,7 @@ const allProjects: ProjectItem[] = [
     lang: "Assembly / Zig / Nim",
     desc: "Low-level polyglot systems playground exploring x86-64 Assembly routines, Zig memory allocators, and Nim concurrency.",
     url: "https://github.com/Yogiexc/code-lab",
+    liveUrl: "https://code-lab-five-cyan.vercel.app",
     metrics: "x86-64 • Allocators • Systems Lab",
   },
   {
@@ -148,6 +156,7 @@ const allProjects: ProjectItem[] = [
     lang: "TypeScript",
     desc: "Fleet scheduling and passenger booking interface for inter-city travel services.",
     url: "https://github.com/Yogiexc/cahaya-travel-initial-design",
+    liveUrl: "https://cahaya-travel.vercel.app",
     metrics: "Fleet Booking • Next.js UI",
   },
   {
@@ -157,6 +166,7 @@ const allProjects: ProjectItem[] = [
     lang: "TypeScript",
     desc: "Local-first interactive mapping tools and geospatial utilities built for developers.",
     url: "https://github.com/Yogiexc/rawmap",
+    liveUrl: "https://rawmap.vercel.app",
     metrics: "GeoJSON • Local-First • Canvas",
   },
   {
@@ -220,7 +230,6 @@ const categories = ["All", "Fullstack", "Quant & Algo", "Systems & Backend", "Mo
 export default function ProjectsPage() {
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [search, setSearch] = useState("");
-  const [hoveredProject, setHoveredProject] = useState<ProjectItem | null>(allProjects[0]);
 
   const filtered = allProjects.filter((item) => {
     const matchesCategory = selectedCategory === "All" || item.category === selectedCategory;
@@ -234,14 +243,13 @@ export default function ProjectsPage() {
   return (
     <PageTransition>
       <div className="min-h-screen bg-[#1C121E] text-[#FDF8F0] selection:bg-[#FF6B00] selection:text-white antialiased relative overflow-hidden">
-        {/* Subtle Ambient Background */}
-        <div className="pointer-events-none absolute top-[-5%] left-1/3 w-[700px] h-[350px] bg-[#FF6B00]/8 blur-[160px] rounded-full -z-10" />
+        {/* Subtle Aurora */}
+        <div className="pointer-events-none absolute top-[-5%] left-1/3 w-[700px] h-[350px] bg-[#FF6B00]/10 blur-[160px] rounded-full -z-10" />
 
         <SiteHeader />
 
         <main className="max-w-6xl mx-auto px-6 md:px-12 pt-32 pb-28 flex flex-col gap-10">
-          
-          {/* Top Bar / Navigation */}
+          {/* Top Bar */}
           <div className="flex items-center justify-between border-b border-[#FDF8F0]/10 pb-4">
             <Link
               href="/"
@@ -251,126 +259,119 @@ export default function ProjectsPage() {
               <span>Back to Home</span>
             </Link>
             <span className="text-xs font-mono text-[#FF6B00] font-bold">
-              // SPEC SHEET INDEX: {filtered.length} REPOSITORIES
+              {filtered.length} REPOSITORIES
             </span>
           </div>
 
-          {/* Editorial Header */}
+          {/* Header */}
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="flex flex-col gap-2 max-w-xl">
               <span className="text-xs font-mono text-[#FF6B00] uppercase tracking-widest font-bold">
                 Code Repositories &amp; Systems Lab
               </span>
-              <h1 className="text-4xl sm:text-5xl font-outfit font-black tracking-tight text-[#FDF8F0]">
-                Engineering Spec Sheet.
+              <h1 className="text-4xl sm:text-6xl font-outfit font-black tracking-tight text-[#FDF8F0]">
+                Projects Archive.
               </h1>
               <p className="text-sm sm:text-base text-[#FDF8F0]/75 font-sans leading-relaxed">
-                Fullstack platforms, high-throughput Go queues, low-latency MT5 execution scripts, and systems architectures by Bryan Yogie Saputra.
+                Fullstack platforms, high-throughput Go queues, low-latency MT5 execution scripts, and systems architectures.
               </p>
             </div>
 
-            {/* Filter Search Input */}
             <div className="w-full md:w-80 relative">
               <Search size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#FDF8F0]/40" />
               <input
                 type="text"
-                placeholder="Filter by language, keyword..."
+                placeholder="Search Go, Python, TypeScript, Zig..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full pl-9 pr-4 py-2 rounded-xl bg-[#2D1D31] border border-[#FDF8F0]/15 text-xs text-[#FDF8F0] placeholder-[#FDF8F0]/40 focus:outline-none focus:border-[#FF6B00]"
+                className="w-full pl-9 pr-4 py-2.5 rounded-full bg-[#2D1D31]/80 backdrop-blur-md border border-[#FDF8F0]/15 text-xs text-[#FDF8F0] placeholder-[#FDF8F0]/40 focus:outline-none focus:border-[#FF6B00]"
               />
             </div>
           </div>
 
-          {/* Category Tabs */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-1 text-xs font-mono scrollbar-none border-b border-[#FDF8F0]/10 pb-3">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setSelectedCategory(cat)}
-                className={`px-3 py-1 rounded-full whitespace-nowrap transition-colors cursor-pointer ${
-                  selectedCategory === cat
-                    ? "bg-[#FF6B00] text-white font-bold"
-                    : "text-[#FDF8F0]/60 hover:text-[#FDF8F0]"
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
+          {/* Animated PillNav */}
+          <div className="flex items-center gap-2 overflow-x-auto pb-2 text-xs font-mono scrollbar-none">
+            {categories.map((cat) => {
+              const isActive = selectedCategory === cat;
+              return (
+                <button
+                  key={cat}
+                  onClick={() => setSelectedCategory(cat)}
+                  className={`relative px-4 py-1.5 rounded-full whitespace-nowrap transition-colors cursor-pointer ${
+                    isActive ? "text-white font-bold" : "text-[#FDF8F0]/60 hover:text-[#FDF8F0]"
+                  }`}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="projectCategoryPill"
+                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                      className="absolute inset-0 rounded-full bg-[#FF6B00] -z-10 shadow-md shadow-[#FF6B00]/25"
+                    />
+                  )}
+                  {cat}
+                </button>
+              );
+            })}
           </div>
 
-          {/* Spec Sheet Table View (Engineered layout, not just generic cards) */}
-          <div className="w-full overflow-x-auto">
-            <table className="w-full text-left font-mono text-xs border-collapse">
-              <thead>
-                <tr className="border-b border-[#FDF8F0]/15 text-[#FF6B00] text-[11px] uppercase tracking-wider">
-                  <th className="py-3 px-3 font-bold">Project Name</th>
-                  <th className="py-3 px-3 font-bold hidden sm:table-cell">Category</th>
-                  <th className="py-3 px-3 font-bold">Stack / Runtime</th>
-                  <th className="py-3 px-3 font-bold hidden md:table-cell">Architecture Highlights</th>
-                  <th className="py-3 px-3 font-bold text-right">Source</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#FDF8F0]/8">
-                {filtered.map((item) => (
-                  <tr
-                    key={item.id}
-                    onMouseEnter={() => setHoveredProject(item)}
-                    className="hover:bg-[#2D1D31]/60 transition-colors group cursor-pointer"
-                  >
-                    <td className="py-4 px-3">
-                      <div className="flex items-center gap-2">
-                        <span className="font-outfit font-bold text-sm text-[#FDF8F0] group-hover:text-[#FF6B00] transition-colors">
-                          {item.name}
-                        </span>
-                        {item.featured && (
-                          <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#FF6B00]/20 text-[#FF6B00] font-bold border border-[#FF6B00]/30">
-                            ★ Featured
-                          </span>
-                        )}
-                      </div>
-                      <p className="text-[11px] font-sans text-[#FDF8F0]/70 pt-0.5 line-clamp-1 sm:hidden">
-                        {item.desc}
-                      </p>
-                    </td>
+          {/* Modern Bento Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {filtered.map((item) => (
+              <SpotlightCard
+                key={item.id}
+                className={`p-5 flex flex-col justify-between gap-4 group ${
+                  item.featured ? "md:col-span-2 lg:col-span-1" : ""
+                }`}
+              >
+                <div className="flex flex-col gap-3">
+                  {item.featured && (
+                    <span className="w-fit inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#FF6B00]/15 text-[10px] font-mono text-[#FF6B00] font-bold border border-[#FF6B00]/30">
+                      <Sparkles size={10} />
+                      Featured
+                    </span>
+                  )}
 
-                    <td className="py-4 px-3 text-[#FDF8F0]/60 hidden sm:table-cell">
-                      {item.category}
-                    </td>
-
-                    <td className="py-4 px-3">
-                      <span className="px-2 py-0.5 rounded bg-[#150D17] text-[#FF6B00] border border-[#FDF8F0]/10 text-[11px]">
-                        {item.lang}
-                      </span>
-                    </td>
-
-                    <td className="py-4 px-3 text-[#FDF8F0]/70 hidden md:table-cell font-sans">
-                      <span className="line-clamp-1">{item.desc}</span>
-                      {item.metrics && (
-                        <span className="text-[10px] font-mono text-[#FF6B00]/80 block pt-0.5">
-                          // {item.metrics}
-                        </span>
+                  <div className="flex items-start justify-between gap-2">
+                    <h2 className="text-lg font-outfit font-bold text-[#FDF8F0] group-hover:text-[#FF6B00] transition-colors">
+                      {item.name}
+                    </h2>
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      {item.liveUrl && (
+                        <a
+                          href={item.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="px-2.5 py-1 rounded-full bg-[#FF6B00]/15 text-[#FF6B00] hover:bg-[#FF6B00] hover:text-white border border-[#FF6B00]/30 text-[10px] font-mono font-bold transition-all"
+                        >
+                          Live ↗
+                        </a>
                       )}
-                    </td>
-
-                    <td className="py-4 px-3 text-right">
                       <a
                         href={item.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-[#FF6B00] hover:underline font-bold"
+                        className="p-2 rounded-full bg-[#1C121E] text-[#FDF8F0]/60 hover:bg-[#FF6B00] hover:text-white transition-all"
                       >
-                        <span>GitHub</span>
-                        <ArrowUpRight size={13} />
+                        <ArrowUpRight size={14} />
                       </a>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+                    </div>
+                  </div>
+
+                  <p className="text-xs text-[#FDF8F0]/75 font-sans leading-relaxed">
+                    {item.desc}
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#FDF8F0]/10 text-[11px] font-mono">
+                  <span className="px-2.5 py-0.5 rounded-md bg-[#150D17] text-[#FF6B00] border border-[#FDF8F0]/10 font-bold">
+                    {item.lang}
+                  </span>
+                  <span className="text-[#FDF8F0]/45">{item.category}</span>
+                </div>
+              </SpotlightCard>
+            ))}
           </div>
 
-          {/* Footer Link */}
           <footer className="border-t border-[#FDF8F0]/15 pt-8 flex items-center justify-between text-xs font-mono text-[#FDF8F0]/60">
             <span>&copy; {new Date().getFullYear()} Bryan Yogie Saputra</span>
             <a
