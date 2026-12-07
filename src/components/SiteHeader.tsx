@@ -68,7 +68,7 @@ export default function SiteHeader() {
             className="inline-flex items-center group"
           >
             <Image
-              src="/image/bys-logo.png"
+              src="/image/bys-logo-clean.png"
               alt="BYS Logo"
               width={42}
               height={42}
