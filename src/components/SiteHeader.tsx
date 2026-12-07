@@ -63,9 +63,15 @@ export default function SiteHeader() {
         >
           <Link
             href="/"
-            className="text-2xl sm:text-3xl font-outfit font-black tracking-tighter text-[#FDF8F0] hover:text-[#FF6B00] transition-colors"
+            aria-label="Home"
+            className="inline-flex items-center gap-2 group"
           >
-            BRYAN YOGIE
+            <span className="w-8 h-8 rounded-lg bg-[#FF6B00] text-white font-outfit font-black text-sm flex items-center justify-center tracking-tighter shadow-md shadow-[#FF6B00]/20 group-hover:scale-105 transition-transform">
+              BY
+            </span>
+            <span className="font-mono text-xs font-bold tracking-widest text-[#FDF8F0]/80 group-hover:text-[#FF6B00] transition-colors">
+              .DEV
+            </span>
           </Link>
 
           <button
