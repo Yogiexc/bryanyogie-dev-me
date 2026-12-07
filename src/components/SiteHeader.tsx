@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ArrowRight } from "lucide-react";
@@ -64,14 +65,16 @@ export default function SiteHeader() {
           <Link
             href="/"
             aria-label="Home"
-            className="inline-flex items-center gap-2 group"
+            className="inline-flex items-center group"
           >
-            <span className="w-8 h-8 rounded-lg bg-[#FF6B00] text-white font-outfit font-black text-sm flex items-center justify-center tracking-tighter shadow-md shadow-[#FF6B00]/20 group-hover:scale-105 transition-transform">
-              BY
-            </span>
-            <span className="font-mono text-xs font-bold tracking-widest text-[#FDF8F0]/80 group-hover:text-[#FF6B00] transition-colors">
-              .DEV
-            </span>
+            <Image
+              src="/image/bys-logo.png"
+              alt="BYS Logo"
+              width={42}
+              height={42}
+              priority
+              className="object-contain group-hover:scale-105 transition-transform"
+            />
           </Link>
 
           <button
