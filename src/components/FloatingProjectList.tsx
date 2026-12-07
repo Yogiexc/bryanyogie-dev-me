@@ -14,6 +14,7 @@ interface ProjectPreviewItem {
   year: string;
   stack: string[];
   github: string;
+  liveUrl?: string;
   image: string;
 }
 
@@ -26,6 +27,7 @@ const previewProjects: ProjectPreviewItem[] = [
     year: "2024",
     stack: ["Next.js", "NestJS", "Prisma", "PostgreSQL"],
     github: "https://github.com/Yogiexc/Journova",
+    liveUrl: "https://journova-web.vercel.app",
     image: "/image/projek/Journova.webp",
   },
   {
@@ -36,6 +38,7 @@ const previewProjects: ProjectPreviewItem[] = [
     year: "2024",
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "PostgreSQL"],
     github: "https://github.com/Yogiexc/SIPANDAI---Sistem-Pintar-Ekosistem-Desa",
+    liveUrl: "https://sipandai-desa-twin.vercel.app",
     image: "/image/projek/SiPandai.webp",
   },
   {
@@ -56,6 +59,7 @@ const previewProjects: ProjectPreviewItem[] = [
     year: "2024",
     stack: ["React", "TypeScript", "Mobile-First"],
     github: "https://github.com/Yogiexc/iky_barbershop",
+    liveUrl: "https://iky-barbershop.vercel.app",
     image: "/image/projek/Iky-Barber.webp",
   },
 ];
@@ -111,19 +115,32 @@ export default function FloatingProjectList() {
                 </div>
               </div>
 
-              <a
-                href={item.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={(e) => e.stopPropagation()}
-                className={`p-2.5 rounded-full transition-all duration-300 shrink-0 ${
-                  isSelected
-                    ? "bg-[#FF6B00] text-white rotate-45"
-                    : "bg-[#2D1D31] text-[#FDF8F0]/50 group-hover:text-[#FDF8F0]"
-                }`}
-              >
-                <ArrowUpRight size={16} />
-              </a>
+              <div className="flex items-center gap-2 shrink-0">
+                {item.liveUrl && (
+                  <a
+                    href={item.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    className="px-3 py-1.5 rounded-full bg-[#FF6B00]/15 text-[#FF6B00] hover:bg-[#FF6B00] hover:text-white border border-[#FF6B00]/30 text-[11px] font-mono font-bold transition-all"
+                  >
+                    Live ↗
+                  </a>
+                )}
+                <a
+                  href={item.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                  className={`p-2.5 rounded-full transition-all duration-300 ${
+                    isSelected
+                      ? "bg-[#FF6B00] text-white rotate-45"
+                      : "bg-[#2D1D31] text-[#FDF8F0]/50 group-hover:text-[#FDF8F0]"
+                  }`}
+                >
+                  <ArrowUpRight size={16} />
+                </a>
+              </div>
             </div>
           );
         })}
@@ -145,7 +162,7 @@ export default function FloatingProjectList() {
               alt={activeProject.name}
               fill
               sizes="(max-width: 1024px) 100vw, 40vw"
-              className="object-cover filter brightness-95"
+              className="object-contain p-2 filter brightness-95"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#150D17] via-transparent to-transparent opacity-80" />
             <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-xs font-mono">
